@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Hoax příspěvek – ukázka</title>
+<style>
+:root{--bg:#f0f2f5;--card:#fff;--tx:#1b1f24;--mut:#667;--ac:#2563eb;--bd:#dde1e6;--bad:#c62828;--ok:#2e7d32;--wa:#b26a00;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#111418;--card:#1c2128;--tx:#e8eaed;--mut:#9aa4b0;--ac:#5b8def;--bd:#2f3640;--bad:#ef6b6b;--ok:#5fc46a;--wa:#f0a74a}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.5 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+main{max-width:520px;margin:0 auto;padding:16px}
+.tip{font-size:.9rem;background:var(--card);border:1px solid var(--bd);border-radius:10px;padding:10px 12px;margin-bottom:12px}
+.post{background:var(--card);border:1px solid var(--bd);border-radius:12px;overflow:hidden}
+.hd{display:flex;gap:10px;align-items:center;padding:12px}
+.av{width:40px;height:40px;border-radius:50%;background:linear-gradient(135deg,#f59e0b,#ef4444);display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700}
+.hd b{display:block;line-height:1.2}.hd small{color:var(--mut)}
+.cp{padding:0 12px 12px;white-space:pre-line;overflow-wrap:anywhere}
+.img{background:linear-gradient(135deg,#6d28d9,#2563eb);color:#fff;text-align:center;padding:36px 12px;font-weight:800;font-size:1.4rem;cursor:pointer}
+.lkrow{display:flex;align-items:center;border-top:1px solid var(--bd);background:var(--bg)}
+a.lk{flex:1;display:block;padding:10px 12px;text-decoration:none;color:inherit}
+a.lk small{color:var(--mut);display:block}
+a.lk b{color:var(--ac)}
+.st{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:8px 12px;color:var(--mut);font-size:.85rem;border-top:1px solid var(--bd)}
+.cmw{border-top:1px solid var(--bd)}
+.cm{padding:8px 12px;font-size:.9rem;cursor:pointer;display:flex;gap:8px;align-items:flex-start;flex-wrap:wrap;border-bottom:1px solid var(--bd)}
+.cm:last-child{border-bottom:0}
+.cm .ch{flex:1;min-width:0;overflow-wrap:anywhere}
+.cd{flex-basis:100%;font-size:.8rem;color:var(--mut);background:var(--bg);border-radius:8px;padding:6px 8px}
+.fb{border:1px solid var(--bd);background:var(--bg);border-radius:8px;padding:2px 7px;font-size:.9rem;cursor:pointer;filter:grayscale(1);opacity:.6}
+.on,.fb.on{outline:2px solid var(--ac);outline-offset:1px}
+.fb.on{filter:none;opacity:1}
+.hs{cursor:pointer;border-radius:3px}
+.ok{background:rgba(46,125,50,.28)!important;outline:2px solid var(--ok)}
+.miss{background:rgba(178,106,0,.28)!important;outline:2px dashed var(--wa)}
+.bad{background:rgba(198,40,40,.25)!important;outline:2px solid var(--bad)}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:14px;margin-top:14px}
+.card h2{font-size:1.05rem;margin:0 0 8px}
+.card ul,.card ol{margin:0;padding-left:20px}
+.card li{margin-bottom:8px;font-size:.92rem}
+.btn{width:100%;margin-top:12px;padding:12px;border-radius:10px;border:0;background:var(--ac);color:#fff;font:inherit;font-weight:600;cursor:pointer;display:block;text-align:center;text-decoration:none}
+.ban{background:var(--bad);color:#fff;border-radius:12px;padding:14px}
+.ban h1{margin:0 0 4px;font-size:1.3rem}
+</style>
+</head>
+<body>
+<main id="app"></main>
+<script>
+const H=[
+{id:"a",f:1,t:"Falešné „oficiální“ označení",d:"Skutečné stránky mají ověřený účet. Slovo „oficiální“ si může napsat kdokoliv."},
+{id:"p1",f:1,t:"Příliš dobrá nabídka",d:"Nikdo nerozdává tisíce diamantů jen za kliknutí."},
+{id:"p2",f:1,t:"Tlak na čas",d:"„Zbývá posledních 37 míst“ tě má donutit jednat bez přemýšlení."},
+{id:"p3",f:1,t:"Prosba o sdílení",d:"Hoaxy se šíří tím, že je lidé pošlou dál."},
+{id:"l",f:1,t:"Divná adresa odkazu",d:"„blockquest-diamanty“ není oficiální web hry, ale cizí stránka."},
+{id:"s",f:1,t:"Podezřelá čísla",d:"Desítky tisíc lajků a sdílení u stránky, která existuje pár dní, bývá koupených nebo nafouknutých."},
+{id:"c1",f:1,t:"Komentář od falešného účtu (Tomáš K.)",d:"Účet je dva dny starý a nemá žádnou historii. Takové komentáře píšou boti, aby vypadalo, že akce funguje."},
+{id:"c2",f:1,t:"Komentář od falešného účtu (Anička_2012)",d:"Vypadá jako reklama na akci a účet existuje pár dní."},
+{id:"c5",f:1,t:"Zkopírovaný komentář",d:"Stejná věta jako u Tomáše, jen jiné jméno. Skuteční lidé nepíšou úplně stejně."},
+{id:"c3",f:0,t:"Komentář od Mie je v pořádku",d:"Je to skutečný uživatel, který varuje. Po kliknutí se obvykle po tobě chtějí citlivé údaje."},
+{id:"c4",f:0,t:"Komentář od admina komunity je v pořádku",d:"Starý ověřený účet, který upozorňuje, že jde o hoax."},
+{id:"img",f:0,t:"Obrázek sám o sobě nic nedokazuje",d:"Takový obrázek si může vytvořit kdokoliv. Podezřelé je to, co k němu někdo píše a kam odkazuje."},
+{id:"tm",f:0,t:"Čas „před 2 h“ je běžný",d:"Údaj o čase příspěvku nic neprozrazuje."}
+];
+const C=[
+{id:"c1",n:"Tomáš K.",x:"Mně to dorazilo!!! díky 😍😍",m:"Účet vytvořen před 2 dny · 0 příspěvků · 3 přátelé"},
+{id:"c2",n:"Anička_2012",x:"už jsem si vyzvedla, funguje, klikněte rychle",m:"Účet vytvořen před 3 dny · profilovka je fotka z internetu · jediný příspěvek je tento komentář"},
+{id:"c3",n:"Mia B.",x:"Mně to nefunguje. Po kliknutí chtěli číslo karty rodičů 😕",m:"Účet existuje 5 let · běžná aktivita · kamarádi z reálného života"},
+{id:"c4",n:"Admin komunity BlockQuest ✔",x:"Pozor, je to hoax! Na oficiálním webu hry o žádné akci nic není.",m:"Ověřený účet · existuje 4 roky · stovky příspěvků"},
+{id:"c5",n:"Lukáš_Dvořák77",x:"Mně to dorazilo!!! díky 😍😍",m:"Účet vytvořen před 2 dny · stejný komentář jako u Tomáše K."}
+];
+const app=document.getElementById("app");
+let marked=new Set(),open=new Set(),checked=false;
+const find=id=>H.find(h=>h.id===id);
+const m=id=>marked.has(id)?" on":"";
+const st=id=>{if(!checked)return"";const h=find(id);return h.f?(marked.has(id)?" ok":" miss"):(marked.has(id)?" bad":"")};
+const hs=(id,t)=>`<span class="hs${m(id)}${st(id)}" data-h="${id}">${t}</span>`;
+const fb=id=>`<button class="fb${m(id)}${st(id)}" data-flag="${id}" type="button" aria-label="Označit jako podezřelé">🚩</button>`;
+function feed(){
+ const n=H.filter(h=>h.f).length;
+ let h=`<div class="tip">🔎 <b>Najdi hoax.</b> Klikej přímo na text, obrázek nebo 🚩 u částí, které ti přijdou podezřelé. Komentáře rozklikneš klepnutím. Až budeš hotový/á, dole stiskni <b>Zkontrolovat</b>. Odkaz si klidně rozklikni, nic se nestane. 😉</div>
+<div class="post">
+<div class="hd"><div class="av">BQ</div><div><b>BlockQuest CZ – ${hs("a","oficiální 🎮")}</b><small>Sponzorováno · ${hs("tm","před 2 h")}</small></div></div>
+<div class="cp">🔥 POZOR! BlockQuest rozdává ${hs("p1","10 000 diamantů zdarma!")} 🔥
+Platí jen pro ${hs("p2","prvních 500 hráčů a zbývá posledních 37 míst!")} Klikni a vyzvedni si je dřív, než to smažou 👇
+${hs("p3","Sdílej to s 5 kamarády")}, ať mají taky!</div>
+<div class="img${m("img")}${st("img")}" data-h="img">💎 10 000 DIAMANTŮ ZDARMA 💎</div>
+<div class="lkrow"><a class="lk" href="#odhaleni"><small>blockquest-diamanty.example</small><b>Vyzvedni si diamanty ZDARMA</b><small>Platí jen dnes pro první hráče</small></a>${fb("l")}</div>
+<div class="st"><span>👍 18 342 · 2 114 komentářů · 9 870 sdílení</span>${fb("s")}</div>
+<div class="cmw">`;
+ C.forEach(c=>{
+  const o=open.has(c.id);
+  h+=`<div class="cm${st(c.id)}" data-open="${c.id}"><div class="ch"><b>${c.n}</b> ${c.x}</div>${fb(c.id)}${o?`<div class="cd">ℹ️ ${c.m}</div>`:""}</div>`;
+ });
+ h+=`</div></div>`;
+ if(!checked){
+  h+=`<button class="btn" id="chk" type="button">Zkontrolovat (označeno: ${marked.size})</button>`;
+ }else{
+  const found=H.filter(x=>x.f&&marked.has(x.id)).length;
+  h+=`<div class="card"><h2>Našel/a jsi ${found} z ${n} varovných signálů</h2><ul>`+
+  H.map(x=>{
+   const s=x.f?(marked.has(x.id)?"✅":"🟠"):(marked.has(x.id)?"❌":"•");
+   return `<li>${s} <b>${x.t}</b><br>${x.d}</li>`;
+  }).join("")+`</ul><p style="font-size:.85rem;color:var(--mut)">✅ našel/a jsi · 🟠 přehlédl/a jsi · ❌ označil/a jsi, ale je to v pořádku</p></div><button class="btn" id="retry" type="button">Zkusit znovu</button>`;
+ }
+ return h;
+}
+function reveal(){
+ return `<div class="ban"><h1>Právě jsi naletěl hoaxu 😉</h1><div>Neboj, byl to cvičný příspěvek. Nic se nestalo a žádné diamanty neexistují.</div></div>
+<div class="card"><h2>Podle čeho šel hoax poznat</h2><ol>${H.filter(x=>x.f).map(x=>`<li><b>${x.t}</b><br>${x.d}</li>`).join("")}</ol></div>
+<div class="card"><h2>Co udělat, když ti něco takového přijde</h2><ul><li>Neklikej a nic nesdílej.</li><li>Nikdy nezadávej heslo, e-mail ani údaje rodičů.</li><li>Otevři hru nebo oficiální web sám/sama a zkontroluj, jestli se o akci píše i tam.</li><li>Ukaž příspěvek rodičům nebo učiteli a nahlas ho na síti.</li></ul></div>
+<a class="btn" href="#">Zpět na příspěvek</a>`;
+}
+function render(){
+ const y=window.scrollY;
+ app.innerHTML=location.hash==="#odhaleni"?reveal():feed();
+ if(location.hash==="#odhaleni")window.scrollTo(0,0);else window.scrollTo(0,y);
+}
+document.addEventListener("click",e=>{
+ const t=e.target;
+ let el;
+ if(t.closest("a.lk"))return;
+ if(t.id==="chk"){checked=true;render();window.scrollTo(0,document.body.scrollHeight);return}
+ if(t.id==="retry"){marked=new Set();open=new Set();checked=false;render();window.scrollTo(0,0);return}
+ if(checked)return;
+ if((el=t.closest("[data-flag]"))){const id=el.dataset.flag;marked.has(id)?marked.delete(id):marked.add(id);render();return}
+ if((el=t.closest("[data-h]"))){const id=el.dataset.h;marked.has(id)?marked.delete(id):marked.add(id);render();return}
+ if((el=t.closest("[data-open]"))){const id=el.dataset.open;open.has(id)?open.delete(id):open.add(id);render();return}
+});
+window.addEventListener("hashchange",render);
+render();
+</script>
+</body>
+</html>
